@@ -43,6 +43,8 @@ VERSION_FILE="${VERSION_FILE:-./.claude-version}"          # pins the resolved r
 DOCKERFILE="${DOCKERFILE:-./Dockerfile}"
 CLAUDE_BINARY="${CLAUDE_BINARY:-./claude}"                 # linux-x64 Claude Code binary; downloaded from RELEASES_URL if missing
 CLAUDE_SHA256="${CLAUDE_SHA256:-}"                         # optional: out-of-band sha256 pin for the downloaded binary, checked in addition to the release manifest
+# normalize to lowercase — openssl emits lowercase hex; some tools (PowerShell Get-FileHash) publish uppercase
+CLAUDE_SHA256="$(printf '%s' "${CLAUDE_SHA256}" | LC_ALL=C tr '[:upper:]' '[:lower:]')"
 
 VPC_NETWORK="${VPC_NETWORK:-cc-gateway-vpc}"
 SUBNET="${SUBNET:-cc-gateway-subnet}"
